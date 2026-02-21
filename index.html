@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>30-Day Content Calendar — Create More Productions</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --black: #0A0A0A;
+    --red: #E02020;
+    --white: #FFFFFF;
+    --off: #F7F7F7;
+    --border: #E2E2E2;
+    --text: #1A1A1A;
+    --muted: #888;
+
+    /* Pillar colors */
+    --bip: #7B61FF;    /* Build in Public */
+    --sys: #E02020;    /* The System */
+    --biz: #F39C12;    /* Business Case */
+    --hot: #2ED47A;    /* Hot Take */
+
+    --bip-bg: rgba(123,97,255,0.08);
+    --sys-bg: rgba(224,32,32,0.08);
+    --biz-bg: rgba(243,156,18,0.08);
+    --hot-bg: rgba(46,212,122,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; background:var(--off); color:var(--text); }
+
+  /* HEADER */
+  header {
+    background:var(--black);
+    padding:28px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .brand { color:#fff; font-size:14px; font-weight:700; letter-spacing:1px; }
+  .brand span { color:var(--red); }
+  .dl-btn {
+    background:var(--red);
+    color:#fff;
+    border:none;
+    padding:12px 28px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    letter-spacing:0.5px;
+    transition:background 0.2s;
+  }
+  .dl-btn:hover { background:#C41A1A; }
+
+  /* HERO */
+  .hero {
+    background:var(--black);
+    padding:60px 40px 70px;
+    text-align:center;
+    border-bottom:4px solid var(--red);
+  }
+  .hero-tag {
+    display:inline-block;
+    background:rgba(224,32,32,0.15);
+    color:var(--red);
+    font-size:12px;
+    font-weight:800;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    padding:8px 20px;
+    border-radius:20px;
+    margin-bottom:24px;
+    border:1px solid rgba(224,32,32,0.3);
+  }
+  .hero h1 {
+    font-size:clamp(36px,5vw,64px);
+    font-weight:900;
+    color:#fff;
+    line-height:1.1;
+    margin-bottom:16px;
+    letter-spacing:-1.5px;
+  }
+  .hero h1 span { color:var(--red); }
+  .hero p {
+    font-size:18px;
+    color:rgba(255,255,255,0.6);
+    max-width:580px;
+    margin:0 auto 32px;
+    line-height:1.65;
+  }
+  .hero-note {
+    font-size:13px;
+    color:rgba(255,255,255,0.35);
+    font-style:italic;
+  }
+
+  /* LEGEND */
+  .legend-wrap {
+    max-width:1100px;
+    margin:0 auto;
+    padding:32px 40px 0;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    align-items:center;
+  }
+  .legend-label { font-size:13px; font-weight:700; color:var(--muted); letter-spacing:0.5px; margin-right:4px; }
+  .pill {
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:6px 14px;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+    border:2px solid transparent;
+    transition:all 0.15s;
+    user-select:none;
+  }
+  .pill-bip { background:var(--bip-bg); color:var(--bip); border-color:var(--bip); }
+  .pill-sys { background:var(--sys-bg); color:var(--sys); border-color:var(--sys); }
+  .pill-biz { background:var(--biz-bg); color:var(--biz); border-color:var(--biz); }
+  .pill-hot { background:var(--hot-bg); color:var(--hot); border-color:var(--hot); }
+  .pill.inactive { opacity:0.35; border-color:transparent; }
+  .type-guide {
+    margin-left:auto;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .type-tag { font-size:12px; color:var(--muted); font-weight:500; }
+  .type-tag span { font-weight:700; color:var(--text); margin-right:4px; }
+
+  /* CALENDAR GRID */
+  .calendar-wrap {
+    max-width:1100px;
+    margin:24px auto 0;
+    padding:0 40px 60px;
+  }
+  .week-header {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+    margin-bottom:8px;
+  }
+  .week-day {
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    text-align:center;
+    padding:8px 0;
+  }
+  .cal-grid {
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+  }
+  .day-card {
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:14px 12px;
+    min-height:140px;
+    position:relative;
+    transition:all 0.15s;
+    cursor:default;
+  }
+  .day-card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); transform:translateY(-1px); }
+  .day-card.empty { background:transparent; border-color:transparent; min-height:140px; }
+  .day-card.filtered-out { opacity:0.15; pointer-events:none; }
+
+  /* Pillar accent bar on top */
+  .day-card::before {
+    content:'';
+    position:absolute;
+    top:0; left:0; right:0;
+    height:3px;
+    border-radius:10px 10px 0 0;
+  }
+  .day-card.bip::before { background:var(--bip); }
+  .day-card.sys::before { background:var(--sys); }
+  .day-card.biz::before { background:var(--biz); }
+  .day-card.hot::before { background:var(--hot); }
+
+  .day-num {
+    font-size:11px;
+    font-weight:800;
+    color:var(--muted);
+    margin-bottom:8px;
+    letter-spacing:0.5px;
+  }
+  .day-type {
+    font-size:10px;
+    font-weight:700;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .day-type.reel { color:var(--red); }
+  .day-type.carousel { color:#7B61FF; }
+  .day-type.story { color:#F39C12; }
+  .day-type.repurpose { color:#2ED47A; }
+
+  .day-hook {
+    font-size:12px;
+    font-weight:600;
+    color:var(--text);
+    line-height:1.45;
+  }
+  .day-pillar {
+    position:absolute;
+    bottom:10px;
+    right:10px;
+    font-size:9px;
+    font-weight:800;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    opacity:0.5;
+  }
+  .day-pillar.bip { color:var(--bip); }
+  .day-pillar.sys { color:var(--sys); }
+  .day-pillar.biz { color:var(--biz); }
+  .day-pillar.hot { color:var(--hot); }
+
+  /* TIPS SECTION */
+  .tips-wrap {
+    max-width:1100px;
+    margin:0 auto 60px;
+    padding:0 40px;
+  }
+  .tips-title {
+    font-size:24px;
+    font-weight:800;
+    color:var(--text);
+    margin-bottom:20px;
+  }
+  .tips-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:16px;
+  }
+  .tip-card {
+    background:var(--white);
+    border:1.5px solid var(--border);
+    border-radius:10px;
+    padding:22px;
+  }
+  .tip-num {
+    font-size:32px;
+    font-weight:900;
+    color:var(--red);
+    line-height:1;
+    margin-bottom:10px;
+  }
+  .tip-text { font-size:14px; font-weight:500; color:var(--text); line-height:1.6; }
+
+  /* CTA */
+  .cta-wrap {
+    background:var(--black);
+    padding:60px 40px;
+    text-align:center;
+  }
+  .cta-wrap h2 { font-size:32px; font-weight:800; color:#fff; margin-bottom:12px; }
+  .cta-wrap p { font-size:16px; color:rgba(255,255,255,0.6); margin-bottom:28px; }
+  .cta-link {
+    display:inline-block;
+    background:var(--red);
+    color:#fff;
+    padding:16px 48px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:700;
+    text-decoration:none;
+    transition:background 0.2s;
+  }
+  .cta-link:hover { background:#C41A1A; }
+
+  footer {
+    background:var(--black);
+    border-top:1px solid #1A1A1A;
+    padding:20px 40px;
+    text-align:center;
+    font-size:12px;
+    color:rgba(255,255,255,0.25);
+  }
+
+  @media(max-width:900px) {
+    .cal-grid, .week-header { grid-template-columns:repeat(4,1fr); }
+    .week-header { display:none; }
+    .calendar-wrap, .legend-wrap, .tips-wrap { padding-left:20px; padding-right:20px; }
+    header { padding:20px; }
+  }
+  @media(max-width:560px) {
+    .cal-grid { grid-template-columns:repeat(2,1fr); }
+  }
+  @media(print) {
+    header .dl-btn { display:none; }
+    .hero, .cta-wrap, footer { display:none; }
+    .day-card { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Create More <span>Productions</span></div>
+  <button class="dl-btn" onclick="window.print()">Save / Print ↓</button>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Free Resource</div>
+  <h1>Your <span>30-Day</span> Content Calendar</h1>
+  <p>30 done-for-you post ideas. Plug in your business, film or write, post. No blank page. No guessing. Just content that converts.</p>
+  <p class="hero-note">Designed for service businesses · Adapted from CMP's proven content framework</p>
+</div>
+
+<!-- LEGEND + FILTER -->
+<div class="legend-wrap">
+  <span class="legend-label">Filter:</span>
+  <div class="pill pill-bip" onclick="filterPillar('bip',this)">🟣 Build in Public</div>
+  <div class="pill pill-sys" onclick="filterPillar('sys',this)">🔴 The System</div>
+  <div class="pill pill-biz" onclick="filterPillar('biz',this)">🟡 Business Case</div>
+  <div class="pill pill-hot" onclick="filterPillar('hot',this)">🟢 Hot Take</div>
+  <div class="type-guide">
+    <div class="type-tag"><span>🎬</span>Reel</div>
+    <div class="type-tag"><span>📸</span>Carousel</div>
+    <div class="type-tag"><span>✨</span>Story</div>
+    <div class="type-tag"><span>♻️</span>Repurpose</div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="calendar-wrap">
+  <div class="week-header">
+    <div class="week-day">Mon</div><div class="week-day">Tue</div><div class="week-day">Wed</div>
+    <div class="week-day">Thu</div><div class="week-day">Fri</div><div class="week-day">Sat</div><div class="week-day">Sun</div>
+  </div>
+  <div class="cal-grid" id="cal-grid">
+  </div>
+</div>
+
+<!-- TIPS -->
+<div class="tips-wrap">
+  <div class="tips-title">Rules that make this work</div>
+  <div class="tips-grid">
+    <div class="tip-card">
+      <div class="tip-num">01</div>
+      <div class="tip-text">Adapt every prompt to your specific niche. Replace generic with specific — "clients" becomes "med spa owners in Detroit".</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">02</div>
+      <div class="tip-text">The hook is 80% of the work. Spend more time on the first 2 seconds than the rest of the video.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">03</div>
+      <div class="tip-text">Track saves and shares — not views. If Day 8's post gets 5 saves, make 5 more posts like it.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">04</div>
+      <div class="tip-text">Reuse what works. Day 30 is about repurposing your best performer. Do this every month.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">05</div>
+      <div class="tip-text">Batch your filming. Pick one day per week, film 4–5 videos back to back. Scheduling tools post them for you.</div>
+    </div>
+    <div class="tip-card">
+      <div class="tip-num">06</div>
+      <div class="tip-text">Done beats perfect. A real video posted today outperforms a perfect video posted never.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <h2>Want a custom content system built for your business?</h2>
+  <p>We build research-driven content strategies that attract clients — not just followers.</p>
+  <a href="https://bookmenow.info/book/createmore/30-minutes" class="cta-link">Book a Free Call →</a>
+</div>
+
+<footer>© 2026 Create More Productions · Built by Jarvis ⚡</footer>
+
+<script>
+const days = [
+  // WEEK 1 — Foundation: Who you are, what you do, why you
+  { day:1, type:'reel', pillar:'bip', hook:'Introduce yourself like you\'re talking to your dream client. Why you started. What you actually do.' },
+  { day:2, type:'carousel', pillar:'sys', hook:'The 3 mistakes most [your industry] businesses make with content — and the fix for each.' },
+  { day:3, type:'reel', pillar:'biz', hook:'"I helped [client type] go from [problem] to [result] in [timeframe]. Here\'s what we changed."' },
+  { day:4, type:'story', pillar:'bip', hook:'Day in the life — show your real work process. No highlight reel. Just what it actually looks like.' },
+  { day:5, type:'reel', pillar:'hot', hook:'"[Popular advice in your industry] is wrong. Here\'s what actually works." Contrarian take.' },
+  { day:6, type:'carousel', pillar:'sys', hook:'Step-by-step: how a new client goes from "I found you online" to signed and started.' },
+  { day:7, type:'repurpose', pillar:'bip', hook:'Repurpose your Day 1 intro video as a Story + Reel. Test a different caption hook.' },
+
+  // WEEK 2 — Value delivery: Teach, educate, answer questions
+  { day:8, type:'reel', pillar:'sys', hook:'"The one thing I check before taking on any new [client type]." Educational behind-the-scenes.' },
+  { day:9, type:'carousel', pillar:'biz', hook:'"Here\'s the ROI math on [your service]. Most business owners don\'t know this."' },
+  { day:10, type:'reel', pillar:'hot', hook:'"Stop [common thing everyone does]. It\'s costing you [specific consequence]."' },
+  { day:11, type:'reel', pillar:'sys', hook:'"I\'m going to answer the #1 question I get from [client type]." Real FAQ answer, on camera.' },
+  { day:12, type:'carousel', pillar:'bip', hook:'"I\'ve been in [industry] for [X] years. Here\'s what nobody tells you when you start."' },
+  { day:13, type:'reel', pillar:'biz', hook:'Client result story. Specific numbers. Real problem they had. Exactly what changed.' },
+  { day:14, type:'story', pillar:'sys', hook:'Quick tip Tuesday. One actionable thing your audience can do TODAY. 30 seconds max.' },
+
+  // WEEK 3 — Social proof and differentiation
+  { day:15, type:'reel', pillar:'bip', hook:'"Here\'s what a normal week in my business actually looks like." Honest, not polished.' },
+  { day:16, type:'carousel', pillar:'sys', hook:'"How we [deliver your service] differently than everyone else." Your process vs. industry standard.' },
+  { day:17, type:'reel', pillar:'hot', hook:'"Unpopular opinion: [something your industry says you need] is actually optional."' },
+  { day:18, type:'reel', pillar:'biz', hook:'"I turned down a [type] client last month. Here\'s why — and what to look for."' },
+  { day:19, type:'carousel', pillar:'sys', hook:'"The exact [framework/system] we use for every [client type]. Steal it."' },
+  { day:20, type:'reel', pillar:'bip', hook:'"A mistake I made [early in career]. What it cost me. What I do differently now."' },
+  { day:21, type:'story', pillar:'hot', hook:'Poll: "Which [option A] or [option B] gets better results?" Make it a debate.' },
+
+  // WEEK 4 — Conversion: offers, CTAs, direct asks
+  { day:22, type:'reel', pillar:'biz', hook:'"If you\'re a [client type] and you\'re doing [problem behavior], this video is for you."' },
+  { day:23, type:'carousel', pillar:'sys', hook:'"How to know if you\'re ready to hire a [your service]. 5 signs with real examples."' },
+  { day:24, type:'reel', pillar:'hot', hook:'"The real reason most [clients] fail at [goal]. It\'s not what they think."' },
+  { day:25, type:'reel', pillar:'bip', hook:'"What I wish I knew before starting [your business/service]. Honest reflection."' },
+  { day:26, type:'carousel', pillar:'biz', hook:'"We have [X spots] open for [month]. Here\'s what\'s included and who it\'s for."' },
+  { day:27, type:'reel', pillar:'sys', hook:'"Comment [keyword] and I\'ll send you [freebie]. Here\'s why it works." ManyChat trigger.' },
+  { day:28, type:'reel', pillar:'hot', hook:'"[Competitor approach] vs. [your approach]. Here\'s the data. You decide."' },
+
+  // DAYS 29–30 — Review and compound
+  { day:29, type:'carousel', pillar:'bip', hook:'"28 days of content. Here\'s what I learned, what performed, and what I\'m changing."' },
+  { day:30, type:'repurpose', pillar:'sys', hook:'Repurpose your #1 performing post from the month. New hook. New caption. Test it again.' },
+];
+
+const pillarNames = { bip:'Build in Public', sys:'The System', biz:'Business Case', hot:'Hot Take' };
+const typeEmoji = { reel:'🎬', carousel:'📸', story:'✨', repurpose:'♻️' };
+const typeLabel = { reel:'Reel', carousel:'Carousel', story:'Story', repurpose:'Repurpose' };
+
+function buildCalendar() {
+  const grid = document.getElementById('cal-grid');
+  // Start on a Monday (day 1 = Monday slot 1, no offset needed for 7-col weekly grid)
+  let html = '';
+  days.forEach(d => {
+    html += `
+    <div class="day-card ${d.pillar}" data-pillar="${d.pillar}" id="day${d.day}">
+      <div class="day-num">DAY ${d.day}</div>
+      <div class="day-type ${d.type}">${typeEmoji[d.type]} ${typeLabel[d.type]}</div>
+      <div class="day-hook">${d.hook}</div>
+      <div class="day-pillar ${d.pillar}">${pillarNames[d.pillar]}</div>
+    </div>`;
+  });
+  grid.innerHTML = html;
+}
+
+let activeFilter = null;
+
+function filterPillar(pillar, el) {
+  const pills = document.querySelectorAll('.pill');
+  const cards = document.querySelectorAll('.day-card');
+
+  if (activeFilter === pillar) {
+    // Reset
+    activeFilter = null;
+    pills.forEach(p => p.classList.remove('inactive'));
+    cards.forEach(c => c.classList.remove('filtered-out'));
+    return;
+  }
+
+  activeFilter = pillar;
+  pills.forEach(p => {
+    if (!p.classList.contains('pill-' + pillar)) p.classList.add('inactive');
+    else p.classList.remove('inactive');
+  });
+  cards.forEach(c => {
+    if (c.dataset.pillar !== pillar) c.classList.add('filtered-out');
+    else c.classList.remove('filtered-out');
+  });
+}
+
+buildCalendar();
+</script>
+</body>
+</html>
